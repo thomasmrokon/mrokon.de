@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17474d">
+<title>Liebe Peggy, hier ist Post für Dich.</title>
+<meta name="description" content="Dieser Weihnachtsbrief liegt nicht einfach im Kasten. Er steckt in fünf kleinen Kapiteln, und jedes gibt ein Stück davon frei.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Rubik:wght@400;500;700&family=VT323&display=swap">
+<style>
+:root{color-scheme:light;--night:#17474d;--deep:#0e3338;--snow:#f7fbfa;--gelb:#ffcc00;--rot:#c9184a;--ink:#17292b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 Rubik,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+button,a{touch-action:manipulation}
+button{font:500 16px Rubik,system-ui,sans-serif;min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:var(--rot);color:#fff;cursor:pointer;transition:transform .12s ease,filter .12s ease,background-color .15s ease}
+button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 3px #fff}
+button.leise{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Startseite */
+#start{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(#17474d,#3d7f82 38%,#f3b9a6 74%);display:flex;align-items:flex-start}
+#start>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#start .hero-inner{position:relative;z-index:1;padding:max(8vh,36px) max(6vw,20px) 72px;max-width:620px;color:#fff}
+#start h1{font-size:clamp(36px,8vw,60px);font-weight:700;text-shadow:0 2px 10px rgba(14,51,56,.35)}
+#start p{font-size:clamp(16px,4.2vw,19px);max-width:32em;margin:16px 0 26px;text-shadow:0 1px 6px rgba(14,51,56,.4)}
+#start button{background:var(--gelb);color:var(--ink);font-weight:700;font-size:18px;min-height:52px;padding:12px 26px;box-shadow:0 8px 20px rgba(14,51,56,.28)}
+.flocke{animation:fall 11s linear infinite;will-change:transform}
+@keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(1000px)}}
+
+/* Topbar & Spielbereich */
+#topbar{position:sticky;top:0;z-index:30;height:52px;background:rgba(247,251,250,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #dbe8e7;padding:0 max(4vw,14px)}
+#topbar-inner{max-width:780px;height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#topbar button{background:none;color:var(--ink);min-height:44px;padding:6px 10px;margin-left:-10px;font-size:14px;border-radius:8px}
+#topbar .title{font-size:14px;font-weight:600;color:var(--night);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .spacer{width:56px}
+
+#spiel-wrap{min-height:100vh;padding:18px max(4vw,16px) 64px}
+#spiel-wrap>*{max-width:780px;margin-inline:auto}
+#weg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0 0 24px}
+#weg button{width:100%;min-height:44px;padding:6px 4px;background:#dbe8e7;color:#36575a;font-size:14px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#weg button.da{background:var(--gelb);color:var(--ink)}
+#weg button[aria-current="step"]{box-shadow:inset 0 0 0 3px var(--ink)}
+#weg button:disabled{cursor:default;opacity:.65}
+#kopf h2{font-size:clamp(28px,6vw,40px);font-weight:700}
+#kopf h2:focus{outline:none}
+#kopf p{margin:10px 0 20px;max-width:40em;color:#284244}
+#buehne{border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(23,71,77,.07)}
+#meldung{min-height:1.6em;margin:14px auto 0;font-weight:500;color:var(--night)}
+
+/* Briefpapier */
+#brief{background:#fff;box-shadow:0 2px 0 #cfdedd,0 14px 34px rgba(23,71,77,.14);border-radius:12px;padding:clamp(24px,5vw,44px);margin-top:22px;font:18px/1.75 Literata,Georgia,serif}
+#brief p{margin:0 0 1em;max-width:38em;white-space:pre-line}
+#brief p:last-child{margin-bottom:0}
+#brief .datum{text-align:right;color:#46605f;font-size:15px;max-width:none;margin-bottom:1.4em}
+#brief figure{margin:1.5em 0}
+#brief img{display:block;width:100%;max-width:560px;border-radius:8px}
+#brief figcaption{margin-top:8px;font:14px/1.4 Rubik,system-ui,sans-serif;color:#46605f}
+#brief a.pl{display:inline-flex;align-items:center;gap:8px;min-height:48px;background:var(--gelb);color:var(--ink);font:600 16px Rubik,system-ui,sans-serif;text-decoration:none;padding:11px 20px;border-radius:12px;margin:.4em 0 1em}
+#nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (max-width:520px){#nav button:not(.leise){width:100%}}
+
+/* Videotext */
+.vt{background:#000;color:#fff;font:clamp(21px,5vw,28px)/1.2 VT323,monospace;padding:18px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between}
+.vt b{display:block;background:#00f;color:#ff0;padding:3px 10px;font-weight:400;font-size:1.25em;margin:10px 0 12px}
+.vt i{font-style:normal;color:#0ff}.vt u{text-decoration:none;color:#ff0}.vt s{text-decoration:none;color:#0f0}
+.kopfz{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.vt-foot{margin-top:14px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)}
+.fern{background:#2b3436;padding:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fern button{background:#4b5759;min-height:48px;padding:4px;font-size:18px;border-radius:10px}
+.fern .breit{grid-column:span 5;background:#0a7d2c;min-height:52px;font-size:17px;margin-top:4px}
+
+/* Telefon */
+.tel{background:var(--gelb);padding:clamp(20px,5vw,32px);display:grid;justify-items:center}
+.app{background:#33484a;border-radius:16px;padding:20px;width:min(100%,320px);box-shadow:0 8px 20px rgba(23,41,43,.18)}
+.app output{display:block;background:#b9cfa5;color:var(--ink);font:32px/1.35 VT323,monospace;padding:5px 12px;border-radius:6px;min-height:54px;letter-spacing:3px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.tast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tast button{background:#dfe8e7;color:var(--ink);font-size:23px;font-weight:600;min-height:56px;padding:4px;border-radius:12px}
+.tast button.k{font-size:14px;font-weight:500;background:#c9d7d6}
+
+/* Quiz */
+.quiz{background:var(--rot);color:#fff;padding:clamp(20px,5vw,38px)}
+.quiz .step{margin:0;font-size:14px;opacity:.88;font-variant-numeric:tabular-nums}
+.quiz h3{font-size:clamp(21px,4.5vw,27px);line-height:1.25;margin:8px 0 20px;font-weight:700}
+.quiz .antw{display:grid;gap:10px}
+.quiz .antw button{background:#fff;color:var(--ink);text-align:left;min-height:52px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.quiz .antw button.ja{background:var(--gelb)}
+.quiz .antw button.nein{opacity:.6;text-decoration:line-through}
+.quiz .auf{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+.quiz .auf p{margin:0}
+.quiz .auf button{margin-top:14px;background:var(--ink);color:#fff}
+
+/* Wandern */
+.wein{background:#7ea24a;padding:14px}
+.wein svg{display:block;width:100%;max-width:460px;margin:0 auto;max-height:58vh;touch-action:none;border-radius:12px}
+.kreuz{display:grid;grid-template-columns:repeat(3,58px);gap:8px;justify-content:center;margin-top:14px}
+.kreuz button{padding:0;min-height:54px;background:#3f5a1d;font-size:22px}
+.kreuz button:nth-child(1){grid-column:2}
+.kreuz button:nth-child(2){grid-column:1}
+.navi{display:block;margin:14px auto 0;background:var(--ink)}
+
+/* Kassette */
+.band{background:#2c6467;padding:clamp(16px,4vw,32px);text-align:center}
+.band,.wein,.tel,.fern{user-select:none;-webkit-user-select:none}
+.band svg{display:block;width:100%;max-width:520px;margin:auto;touch-action:none;cursor:grab}
+.band .bar{width:min(100%,320px);height:8px;border-radius:99px;background:rgba(23,41,43,.45);margin:16px auto 0;overflow:hidden}
+.band .bar span{display:block;height:100%;background:var(--gelb);transform-origin:left;transform:scaleX(0);transition:transform .1s linear}
+.band button{margin-top:14px;background:var(--gelb);color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<header id="start">
+<svg viewBox="0 0 1000 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 610Q170 500 330 575T650 540T1000 590V900H0Z" fill="#8fb9b8"/>
+<path d="M0 690Q230 610 460 672T1000 640V900H0Z" fill="#c4dcda"/>
+<g fill="#2c6467"><path d="M120 690l45-130 45 130z"/><path d="M185 700l34-100 34 100z"/><path d="M800 670l50-150 50 150z"/><path d="M880 690l38-110 38 110z"/></g>
+<g fill="#f7fbfa"><path d="M150 603l15-43 15 43q-15 10-30 0zM833 571l17-51 17 51q-17 12-34 0z"/></g>
+<path d="M0 765Q300 705 560 748T1000 730V900H0Z" fill="#f7fbfa"/>
+<ellipse cx="560" cy="790" rx="230" ry="36" fill="#ffe680"/>
+<path d="M650 780l190 34-60 26-190-40z" fill="#c4d9d8"/>
+<g><rect x="470" y="452" width="180" height="336" rx="6" fill="#ffcc00"/><rect x="622" y="452" width="28" height="336" fill="#d9a400"/>
+<rect x="488" y="500" width="122" height="262" rx="4" fill="#fff3b8"/><path d="M488 500h50l-50 150z" fill="#fffbe6"/>
+<path d="M549 500v262M488 588h122M488 676h122" stroke="#ffcc00" stroke-width="7"/>
+<rect x="560" y="560" width="40" height="62" rx="4" fill="#33484a"/><path d="M566 570h28v8h-28zM569 586h22v26h-22z" fill="#a9bcbc"/>
+<path d="M560 570q-16 24-6 52t-12 40" fill="none" stroke="#33484a" stroke-width="4"/>
+<rect x="460" y="432" width="200" height="34" rx="5" fill="#ffcc00"/><text x="560" y="457" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="22" fill="#17292b">Telefon</text>
+<path d="M452 434q8-34 48-30 34-20 64 0 50-16 74 6 28 0 32 24z" fill="#f7fbfa"/>
+<path d="M452 790q50-24 110-8t112 4v16H452z" fill="#fff"/></g>
+<g transform="translate(355 742)"><path d="M0 0l80-14 34 16v52l-80 16-34-18z" fill="#c9184a"/><path d="M0 0l34 18v52L0 52z" fill="#8f0f34"/><path d="M0 0l80-14 34 16-80 16z" fill="#e5446d"/><path d="M40-7l34 17v52" fill="none" stroke="#ffcc00" stroke-width="9"/></g>
+<g transform="translate(700 748)"><path d="M0 0h74v54H0z" fill="#2c6467"/><path d="M0 0h20v54H0z" fill="#1d4d50"/><path d="M33 0h10v54H33zM0 22h74v9H0z" fill="#f7fbfa"/></g>
+<g transform="translate(410 800)"><path d="M0 14q6 24 34 22t28-28l-14 6q-10-6-20 0-14 2-28 0z" fill="#ffcc00"/><circle cx="16" cy="4" r="14" fill="#ffcc00"/><path d="M4 4l-13 4 13 4z" fill="#ec6a1f"/><circle cx="12" cy="1" r="2.4" fill="#17292b"/></g>
+<g id="flocken" fill="#fff"></g>
+</svg>
+<div class="hero-inner">
+  <h1 id="hero-h1"></h1>
+  <p id="hero-p"></p>
+  <button id="los" type="button"></button>
+</div>
+</header>
+
+<div id="spiel" hidden>
+  <div id="topbar">
+    <div id="topbar-inner">
+      <button type="button" data-home>&#8592; Start</button>
+      <span id="top-title" class="title"></span>
+      <span class="spacer" aria-hidden="true"></span>
+    </div>
+  </div>
+  <main id="spiel-wrap">
+    <ol id="weg" aria-label="Kapitel"></ol>
+    <div id="kopf"><h2 tabindex="-1"></h2><p></p></div>
+    <div id="buehne"></div>
+    <p id="meldung" role="status" aria-live="polite"></p>
+    <article id="brief" hidden></article>
+    <div id="nav"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+const DATA={"heroTitle":"Liebe Peggy, hier ist Post für Dich.","heroSubtitle":"Dieser Weihnachtsbrief liegt nicht einfach im Kasten. Er steckt in fünf kleinen Kapiteln, und jedes gibt ein Stück davon frei.","heroButtonLabel":"Brief öffnen","dateLine":"Neu-Isenburg, den 24.12.2026","playlistUrl":"https://open.spotify.com/playlist/76M3U161WIYCg8APRSiRH2","playlistLabel":"Unsere Playlist auf Spotify öffnen","photoUrl":"","photoCaption":"Wir zwei an der Mosel, vermutlich kurz vor dem Verwandern.","chapters":[{"shortTitle":"Videotext","heading":"Die Chiffre","intro":"Dezember 1997. Irgendwo im Videotext steht die Anzeige mit der Chiffre 9175V. Wähl eine Seite mit der Fernbedienung und schreib die richtige Anzeige auf, solange sie zu sehen ist. Zurückblättern geht leider nicht.","letterText":"Liebe Peggy,\n\nnormalerweise würdest Du jetzt einen Umschlag aufreißen. Dieses Jahr musst Du Dir meinen Brief Stück für Stück erspielen. Das ist sicher etwas umständlich, aber einfach haben wir es uns beim Schreiben ja noch nie gemacht.\n\nAngefangen hat alles mit einer Chiffre im Videotext. Am 21. Dezember 1997 habe ich auf 9175V geantwortet, ohne Deinen Namen zu kennen. Das ist jetzt 29 Jahre her und nächstes Jahr wird es rund. Da darf man die Verpackung ruhig mal wechseln.","successMessage":"Aufgeschrieben. Mit dieser Chiffre fing alles an."},{"shortTitle":"Telefon","heading":"Die gelbe Telefonzelle","intro":"Der nächste Teil hängt am anderen Ende der Leitung. Die Nummer hat sechs Ziffern: der Tag des allerersten Briefs, also Tag, Monat und Jahr. In Kapitel eins stand sie schon.","letterText":"Kommen wir zum Anlass dieses Briefs. Ich möchte mich bei Dir bedanken, und zwar nicht nur für Weihnachten. Ella und Liv haben von Dir Geschenke zum Geburtstag bekommen, meine Eltern ein Paket zu Weihnachten und wir gleich noch eines dazu. Du denkst nicht nur an mich, sondern an alle, die zu mir gehören. Das ist nicht selbstverständlich und ich bin Dir sehr dankbar dafür.\n\nWobei Deine Pakete früher deutlich sperriger waren. Das größte, das ich je von Dir bekommen habe, war eine gelbe Telefonzelle. Dafür hast Du im Jahr 2000 gleich das ZDF eingespannt. Bis heute muss ich erklären, wie man zu so etwas kommt, und die Antwort ist immer dieselbe: Man braucht eine Brieffreundin wie Dich.","successMessage":"Es klingelt, und jemand nimmt ab."},{"shortTitle":"Quiz","heading":"Was stand in den alten Briefen?","intro":"Sechs Fragen aus dem Briefarchiv. Falsche Antworten kosten nichts außer Ehre.","letterText":"Jetzt zu den Dingen, die in kein Paket passen. In den letzten Wochen habe ich mit KI ein paar Apps für Dich gebaut. Angefangen hat es mit Motionlog, damit Du Deine Gewichte, Wiederholungen und Cardio-Einheiten festhalten kannst. Dann kam das Schnitt-Atelier für Dich und Deine Mutter, das aus dem vorhandenen Stoff und den eigenen Maßen ein Schnittmuster macht. Und für Deine Arbeit ist noch eine App in Planung, mit der Ihr defekte Türen und die Wartung der Technik dokumentieren könnt. Das ist dann schon sehr „beruflich“.\n\nBei den Zuckerhüten für Deine Handpuppen hilft allerdings keine KI, da muss der 3D-Drucker ran. Mampfred ist als Dritter an der Reihe und bekommt seinen natürlich auch noch.\n\nFrüher habe ich Dir 202 Fragen geschickt, heute ist es eben Software. Beides braucht Zeit, und die nehme ich mir für Dich sehr gerne.","successMessage":"Alle Fragen aus dem Briefarchiv gemeistert."},{"shortTitle":"Mosel","heading":"Etwas verwandert","intro":"Zwei Wanderer, ein Weinberg und jede Menge Gesprächsstoff. Bring die beiden von der Mosel hinauf zur Bank. Pfeiltasten, Wischen oder die Knöpfe helfen beim Laufen.","letterText":"Unsere Wanderung an der Mosel ist mir besonders in Erinnerung geblieben. Es ist selten, dass nur wir zwei uns treffen, und wir hatten endlich mal genug Zeit, um viel zu erzählen. Vielleicht zu viel, denn auf die Wegweiser hat offenbar niemand geachtet. So haben wir uns etwas „verwandert“ und wären ohne Handy-Navigation vermutlich bis heute verschollen.\n\nIch mag diese Geschichte trotzdem. An den direkten Weg erinnert man sich kaum, an den Umweg schon. Und wenn ich so auf unsere 29 Jahre schaue, dann war die Strecke auch nicht immer gut ausgeschildert. Aber wir sind noch unterwegs.","successMessage":"Angekommen an der Bank mit Blick über die Mosel."},{"shortTitle":"Kassette","heading":"Einmal zurückspulen","intro":"Für den Schluss braucht es Musik, und die muss man zurückspulen. Dreh die linke Spule mit dem Finger oder der Maus im Kreis, so wie früher mit dem Bleistift.","letterText":"Musik gehört bei uns natürlich auch dazu. Früher hätte ich Dir eine CD gebrannt, heute haben wir eine gemeinsame Playlist. Zurückspulen muss man da zum Glück nichts mehr.\n\n@playlist\n\nUnd weil ein Brief von mir ohne Fragen kein richtiger Brief ist: Wie geht es Dir? Welches Lied läuft bei Dir gerade in Dauerschleife? Und wann gehen wir wieder wandern, dann aber mit geladenem Handy?\n\nIch wünsche Dir ein paar ruhige und schöne Weihnachtstage und ein neues Jahr mit vielen guten Umwegen. Deine Antwort darf gerne auf Papier kommen. Deine Handschrift schlägt jede App.\n\nGanz liebe Grüße\n\nThomas","successMessage":"Klack. Zurückgespult, Seite A."}],"videotext":{"dateStamp":"21.12.97","targetCode":"9175V","ads":[{"code":"9157V","text":"Suche Skatrunde.\nBringe Salzstangen mit."},{"code":"9175W","text":"Wellensittich spricht\nund sucht Zuhörer."},{"code":"9715V","text":"Tausche Faxgerät\ngegen etwas Ruhe."},{"code":"9175V","text":"Brieffreundschaft gesucht.\n(Genauer Wortlaut leider\nnicht überliefert.)"},{"code":"9571V","text":"Biete Modelleisenbahn,\nsuche Platz."}],"weatherLines":["Neu-Isenburg: Schreibwetter","Dresden: Briefkastenwetter","Mosel: heiter bis verlaufen"],"tvHeadline":"20.15 Lass Dich überraschen","tvSubtext":"Mit einer gelben Telefonzelle.\nAber das kommt erst später.","subtitleLines":["[Tastaturgeklapper]","[Papier raschelt]"]},"phone":{"targetNumber":"211297","wrongNumberHint":"Kein Anschluss unter dieser Nummer. Gesucht ist ein Tag im Dezember 1997."},"quiz":[{"question":"Im allerersten Brief habe ich Dir meinen geheimen Drittnamen verraten. Welcher war es?","options":["Josef","Gefahr","James"],"correctIndex":1,"explanation":"„Gefahr“ natürlich. Josef ist der Zweitname, und um den solltest Du kein Aufhebens machen."},{"question":"Mit wie vielen Fragen habe ich Dir 1998 gedroht, falls Du mir nur einen Zweizeiler zurückschickst?","options":["50","101","202"],"correctIndex":2,"explanation":"202. Es war keine Drohung, sondern ein Versprechen. Auf der Liste standen am Ende sogar 217."},{"question":"1999 habe ich uns einen Vertrag über den Briefverkehr aufgesetzt. Wie hießen die Vertragspartner?","options":["Max und Moritz","Ernie und Bert","Pech und Schwefel"],"correctIndex":0,"explanation":"Max und Moritz, mit einer Laufzeit von 15 Jahren. Wir haben also ordentlich überzogen."},{"question":"Unser erstes Treffen ging vom Zoo-Besuch bis zu einem Konzert. Welche Band?","options":["Oasis","Suede","Blur"],"correctIndex":1,"explanation":"Suede, im Sommer 1999."},{"question":"In Deinem CARE-Paket von 1999 war einiges drin. Was war als Erstes leer?","options":["Die Paprikacreme","Die Marmelade","Die Traubi-Flasche"],"correctIndex":2,"explanation":"Die Traubi. Die Paprikacreme kam danach zu fast jeder Mahlzeit dran."},{"question":"Wer von Dir hat mir beim Arbeiten am Computer zugeschaut?","options":["Eine Quietscheente","Ein Pflaumenmännchen","Ein Räuchermännchen"],"correctIndex":0,"explanation":"Die Quietscheente. Ihren Namen hat sie mir allerdings nie gequietscht."}],"hike":{"step9":"Die Aussicht ist schön. Der Weg vermutlich falsch.","step18":"Hier waren wir doch schon mal, oder?","step28":"Gut, dass es so viel zu erzählen gibt.","step40":"Jetzt wäre ein guter Moment für die Handy-Navigation.","successWithNavi":"Angekommen nach {steps} Schritten, dank Handy-Navigation. Ganz wie im echten Leben.","successWithoutNavi":"Angekommen nach {steps} Schritten, und das ohne Handy. Respekt."},"cassette":{"labelText":"Peggy \u0026 Thomas, Seite A"}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const safeUrl=u=>{const t=String(u||'').trim();return /^https?:\/\//i.test(t)?t:''};
+const B=$('#buehne'),M=$('#meldung');
+let z={k:0,fertig:0,an:false},auf=()=>{};
+try{z=Object.assign(z,JSON.parse(localStorage.getItem('peggy-brief-standalone')||'{}'))}catch(e){}
+const merk=()=>{try{localStorage.setItem('peggy-brief-standalone',JSON.stringify(z))}catch(e){}};
+const sag=t=>{M.textContent=t};
+
+$('#hero-h1').textContent=DATA.heroTitle;
+$('#hero-p').textContent=DATA.heroSubtitle;
+$('#los').textContent=(z.an&&z.fertig)?(z.fertig>4?'Brief noch einmal öffnen':'Weiterlesen'):DATA.heroButtonLabel;
+$('#flocken').innerHTML=Array.from({length:46},(_,i)=>'<circle class="flocke" cx="'+(i*618.034%1000).toFixed()+'" cy="0" r="'+(2+i%4)+'" style="animation-delay:-'+(i*i*7.3%11).toFixed(1)+'s;animation-duration:'+(9+i%6)+'s"/>').join('');
+
+function briefTeil(i){
+  const chap=DATA.chapters[i];
+  const paras=String(chap.letterText||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+  const pl=safeUrl(DATA.playlistUrl);
+  let html=paras.map(p=>{
+    if(p==='@playlist'){
+      return pl?'<p><a class="pl" href="'+esc(pl)+'" target="_blank" rel="noopener noreferrer">&#9835; '+esc(DATA.playlistLabel)+'</a></p>':'';
+    }
+    return '<p>'+esc(p)+'</p>';
+  }).join('');
+  if(i===3&&DATA.photoUrl&&DATA.photoUrl.trim()){
+    html+='<figure><img src="'+esc(DATA.photoUrl.trim())+'" alt="'+esc(DATA.photoCaption||'Foto')+'" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">'+(DATA.photoCaption?'<figcaption>'+esc(DATA.photoCaption)+'</figcaption>':'')+'</figure>';
+  }
+  return html;
+}
+
+function weg(){
+  const narrow=window.innerWidth<560;
+  $('#weg').innerHTML=DATA.chapters.map((c,i)=>
+    '<li><button type="button" data-k="'+i+'" class="'+(i<z.fertig?'da':'')+'" '+(i>z.fertig?'disabled':'')+' '+(i===z.k?'aria-current="step"':'')+' aria-label="Kapitel '+(i+1)+': '+esc(c.shortTitle)+'">'+esc(narrow?String(i+1):c.shortTitle)+'</button></li>'
+  ).join('');
+}
+
+function zeigBrief(scroll){
+  const b=$('#brief');
+  b.innerHTML=(z.k===0?'<p class="datum">'+esc(DATA.dateLine)+'</p>':'')+briefTeil(z.k);
+  b.hidden=false;
+  $('#nav').innerHTML=z.k<4
+    ?'<button type="button" data-k="'+(z.k+1)+'">Weiter zu Kapitel '+(z.k+2)+'</button>'
+    :'<button type="button" data-ganz>Den ganzen Brief am Stück lesen</button>';
+  if(scroll)setTimeout(()=>b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),650);
+}
+
+function geloest(t){auf();auf=()=>{};sag(t);z.fertig=Math.max(z.fertig,z.k+1);merk();weg();zeigBrief(true)}
+
+function kapitel(i,fokus=true){
+  auf();auf=()=>{};
+  z.k=i;z.an=true;merk();
+  $('#start').hidden=true;$('#spiel').hidden=false;
+  $('#kopf').hidden=false;B.hidden=false;sag('');weg();
+  const c=DATA.chapters[i];
+  $('#top-title').textContent='Kapitel '+(i+1)+' von 5 · '+c.shortTitle;
+  $('#kopf h2').textContent=c.heading;
+  $('#kopf p').textContent=c.intro;
+  $('#brief').hidden=true;
+  $('#nav').innerHTML='<button type="button" class="leise" data-hilf>Ich komme nicht weiter, bitte trotzdem öffnen</button>';
+  [videotext,telefon,quiz,wandern,kassette][i]();
+  if(i<z.fertig)zeigBrief(false);
+  scrollTo(0,0);
+  if(fokus)$('#kopf h2').focus({preventScroll:true});
+}
+
+function ganz(){
+  auf();auf=()=>{};
+  $('#kopf').hidden=B.hidden=true;sag('');
+  $('#top-title').textContent='Der ganze Brief';
+  $('#brief').innerHTML='<p class="datum">'+esc(DATA.dateLine)+'</p>'+DATA.chapters.map((_,i)=>briefTeil(i)).join('');
+  $('#brief').hidden=false;
+  $('#nav').innerHTML='<button type="button" data-neu>Noch einmal von vorn spielen</button>';
+  scrollTo(0,0);
+}
+
+window.addEventListener('resize',()=>{if(!$('#spiel').hidden)weg()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='los')kapitel(Math.min(z.k,4));
+  else if('home' in b.dataset){auf();auf=()=>{};$('#spiel').hidden=true;$('#start').hidden=false;$('#los').textContent=(z.an&&z.fertig)?(z.fertig>4?'Brief noch einmal öffnen':'Weiterlesen'):DATA.heroButtonLabel;scrollTo(0,0)}
+  else if(b.dataset.k)kapitel(+b.dataset.k);
+  else if('hilf' in b.dataset)geloest('Kein Problem. Der Brief ist wichtiger als das Spiel.');
+  else if('ganz' in b.dataset)ganz();
+  else if('neu' in b.dataset){z.fertig=0;kapitel(0)}
+});
+const tasten=f=>{addEventListener('keydown',f);return()=>removeEventListener('keydown',f)};
+
+function videotext(){
+  const vt=DATA.videotext;
+  const ads=vt.ads&&vt.ads.length?vt.ads:[{code:'9175V',text:'Brieffreundschaft gesucht.'}];
+  const wHtml=vt.weatherLines.map(l=>{const p=l.split(':');return p.length>1?esc(p[0])+': <u>'+esc(p.slice(1).join(':').trim())+'</u>':'<u>'+esc(l)+'</u>'}).join('<br>');
+  const S={
+    100:'<b>Übersicht</b><p><i>150</i> Wetter<br><i>333</i> Heute im Fernsehen<br><i>650</i> Brieffreunde gesucht<br><i>888</i> Untertitel</p>',
+    150:'<b>Wetter</b><p>'+wHtml+'</p>',
+    333:'<b>Heute im Fernsehen</b><p><i>'+esc(vt.tvHeadline)+'</i><br><u>'+nl(vt.tvSubtext)+'</u></p>',
+    888:'<b>Untertitel</b><p>'+vt.subtitleLines.map(l=>'<s>'+esc(l)+'</s>').join('<br>')+'</p>'
+  };
+  let s=100,e='',n=0,uhr=0;
+  B.innerHTML='<div class="vt"></div><div class="fern">'+[1,2,3,4,5,6,7,8,9,0].map(d=>'<button type="button" data-d="'+d+'">'+d+'</button>').join('')+'<button type="button" class="breit" data-ab>Diese Anzeige aufschreiben</button></div>';
+  const mal=()=>{
+    const a=ads[n%ads.length];
+    let body='',foot='';
+    if(s===650){
+      body='<b>Brieffreunde</b><div class="kopfz"><i>Chiffre '+esc(a.code)+'</i><u>'+(n%ads.length+1)+'/'+ads.length+'</u></div><p>'+nl(a.text)+'</p>';
+      foot='<s>Seite blättert von selbst</s>';
+    }else if(S[s]){
+      body=S[s];
+      foot=s===100?'<s>Dreistellige Seite wählen</s>':'<i>100</i> zurück zur Übersicht';
+    }else{
+      body='<b>Seite nicht vorhanden</b><p>Versuch es mit <i>100</i>.</p>';
+      foot='<i>100</i> zurück zur Übersicht';
+    }
+    B.querySelector('.vt').innerHTML='<div><div class="kopfz"><span>'+esc((e||String(s)).padEnd(3,'-'))+'</span><s>Videotext</s><span>'+esc(vt.dateStamp)+'</span></div>'+body+'</div><div class="vt-foot">'+foot+'</div>';
+    B.querySelector('[data-ab]').hidden=s!==650;
+  };
+  const tipp=d=>{e+=d;if(e.length===3){s=+e;e='';n=0;clearInterval(uhr);if(s===650)uhr=setInterval(()=>{n=(n+1)%ads.length;mal()},3200)}mal()};
+  const ab=()=>{const c=ads[n%ads.length].code;if(c.trim().toUpperCase()===vt.targetCode.trim().toUpperCase())geloest(DATA.chapters[0].successMessage);else sag(c+'? Knapp daneben. Warte, bis '+vt.targetCode+' vorbeikommt.')};
+  B.onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.d)tipp(b.dataset.d);else if('ab' in b.dataset)ab()};
+  const t=tasten(x=>{if(/^\d$/.test(x.key))tipp(x.key)});
+  auf=()=>{clearInterval(uhr);t();B.onclick=null};
+  mal();
+}
+
+function telefon(){
+  const ph=DATA.phone;
+  const target=String(ph.targetNumber||'211297').trim();
+  const DTMF={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'0':[941,1336]};
+  let actx=null,n='',done=false;
+  const ton=d=>{try{const f=DTMF[d];if(!f)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();const now=actx.currentTime,g=actx.createGain();g.gain.setValueAtTime(.06,now);g.gain.exponentialRampToValueAtTime(.001,now+.12);g.connect(actx.destination);f.forEach(hz=>{const o=actx.createOscillator();o.frequency.setValueAtTime(hz,now);o.connect(g);o.start(now);o.stop(now+.12)})}catch(e){}};
+  B.innerHTML='<div class="tel"><div class="app"><output>Bitte wählen</output><div class="tast">'+['1','2','3','4','5','6','7','8','9'].map(d=>'<button type="button" data-d="'+d+'">'+d+'</button>').join('')+'<button type="button" class="k" data-d="x">Löschen</button><button type="button" data-d="0">0</button><button type="button" class="k" data-d="r">Letzte weg</button></div></div></div>';
+  const tipp=d=>{
+    if(done)return;
+    if(d==='x')n='';else if(d==='r')n=n.slice(0,-1);else if(n.length<target.length){ton(d);n+=d}
+    B.querySelector('output').textContent=n||'Bitte wählen';
+    if(n.length<target.length)return sag('');
+    if(n===target){done=true;B.querySelector('output').textContent='Verbunden';geloest(DATA.chapters[1].successMessage)}
+    else{sag(ph.wrongNumberHint);n=''}
+  };
+  B.onclick=x=>{const b=x.target.closest('button');if(b)tipp(b.dataset.d)};
+  const t=tasten(x=>{if(/^\d$/.test(x.key))tipp(x.key);else if(x.key==='Backspace')tipp('r')});
+  auf=()=>{t();B.onclick=null};
+}
+
+function quiz(){
+  const qs=DATA.quiz&&DATA.quiz.length?DATA.quiz:[];
+  let i=0,p=0,fehl=false;
+  const mal=()=>{
+    const q=qs[i];fehl=false;
+    B.innerHTML='<div class="quiz"><p class="step">Frage '+(i+1)+' von '+qs.length+'</p><h3>'+esc(q.question)+'</h3><div class="antw">'+q.options.map((a,j)=>'<button type="button" data-a="'+j+'"><span>'+esc(a)+'</span></button>').join('')+'</div><div class="auf" hidden><p>'+esc(q.explanation)+'</p><button type="button" data-w>'+(i<qs.length-1?'Nächste Frage':'Brief öffnen')+'</button></div></div>';
+  };
+  B.onclick=x=>{
+    const b=x.target.closest('button');if(!b)return;
+    if(b.dataset.a){
+      if(+b.dataset.a===qs[i].correctIndex){
+        if(!fehl)p++;
+        b.classList.add('ja');b.innerHTML+='<span>&#10003;</span>';
+        B.querySelectorAll('[data-a]').forEach(y=>y.disabled=true);
+        sag('Richtig.');
+        B.querySelector('.auf').hidden=false;
+        B.querySelector('[data-w]').focus();
+      }else{
+        fehl=true;b.classList.add('nein');b.disabled=true;b.innerHTML+='<span>&#10005;</span>';
+        sag('Leider nein. Vielleicht hilft ein Blick in den Karton mit den Briefen.');
+      }
+    }else if(++i<qs.length){sag('');mal()}
+    else geloest(p+' von '+qs.length+' auf Anhieb gewusst.');
+  };
+  auf=()=>{B.onclick=null};
+  if(qs.length)mal();
+}
+
+function wandern(){
+  const hk=DATA.hike;
+  const W=11,H=11,C=40,id=(x,y)=>y*W+x,D=[[0,-1],[-1,0],[0,1],[1,0]];
+  let r=2112;const zuf=()=>(r=(r*16807)%2147483647)/2147483647;
+  const frei=Array.from({length:W*H},()=>[0,0,0,0]),ges=new Set([id(5,10)]),st=[[5,10]];
+  while(st.length){const[x,y]=st[st.length-1],o=D.map((d,k)=>[x+d[0],y+d[1],k]).filter(([a,b])=>a>=0&&b>=0&&a<W&&b<H&&!ges.has(id(a,b)));if(!o.length){st.pop();continue}const[a,b,k]=o[Math.floor(zuf()*o.length)];frei[id(x,y)][k]=1;frei[id(a,b)][(k+2)%4]=1;ges.add(id(a,b));st.push([a,b])}
+  let x=5,y=10,zu=0,navi=false,ende=false;const gx=5,gy=0,spur=[[x,y]];
+  const route=()=>{const v={[id(x,y)]:null},q=[[x,y]];while(q.length){const[a,b]=q.shift();if(a===gx&&b===gy)break;D.forEach((d,k)=>{const c=a+d[0],e=b+d[1];if(frei[id(a,b)][k]&&!(id(c,e)in v)){v[id(c,e)]=[a,b];q.push([c,e])}})}const p=[];let c=[gx,gy];while(c){p.push(c);c=v[id(...c)]}return p};
+  B.innerHTML='<div class="wein"><svg viewBox="0 -44 440 540" role="img" aria-label="Weinberg mit verschlungenen Wegen"></svg><div class="kreuz">'+[['&#8593;','hoch',0],['&#8592;','links',1],['&#8595;','runter',2],['&#8594;','rechts',3]].map(a=>'<button type="button" data-r="'+a[2]+'" aria-label="'+a[1]+'">'+a[0]+'</button>').join('')+'</div><button type="button" class="navi" data-n>Handy-Navigation einschalten</button></div>';
+  const svg=B.querySelector('svg'),m=v=>v*C+C/2,pt=p=>p.map(a=>m(a[0])+','+m(a[1])).join(' ');
+  const mal=()=>{
+    let g='',n='';
+    for(let b=0;b<H;b++)for(let a=0;a<W;a++){
+      const f=frei[id(a,b)];
+      if(f[2])g+='M'+m(a)+' '+m(b)+'v'+C;
+      if(f[3])g+='M'+m(a)+' '+m(b)+'h'+C;
+      const d=Math.hypot(a-x,b-y);
+      if(!navi&&!ende&&d>2.6&&!(a===gx&&b===gy))n+='<rect x="'+(a*C-1)+'" y="'+(b*C-1)+'" width="42" height="42" fill="#e4ecea" opacity="'+(d>3.6?1:.72)+'"/>';
+    }
+    svg.innerHTML='<rect y="-44" width="440" height="44" fill="#bfe0e0"/><path d="M0 0q110-44 220-20t220-8v28z" fill="#5f8636"/><rect width="440" height="440" fill="#5f8636"/>'+
+      Array.from({length:22},(_,k)=>'<path d="M0 '+(k*20+10)+'h440" stroke="#7ea24a" stroke-width="7" stroke-dasharray="9 6"/>').join('')+
+      '<path d="'+g+'" stroke="#ecd9ae" stroke-width="21" stroke-linecap="round" fill="none"/>'+
+      '<path d="M0 446q55-12 110 0t110 0 110 0 110 0v50H0z" fill="#2f7f8c"/><path d="M20 474q30-8 60 0M170 480q30-8 60 0M320 472q30-8 60 0" stroke="#9fd0d4" stroke-width="3" fill="none"/>'+n+
+      '<polyline points="'+pt(spur)+'" fill="none" stroke="#c9184a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>'+
+      (navi&&!ende?'<polyline points="'+pt(route())+'" fill="none" stroke="#1565d8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>':'')+
+      '<g transform="translate('+m(gx)+' '+m(gy)+')"><path d="M-17-13h34v7h-34zM-19-2h38v7h-38zM-14 5v9M14 5v9" fill="#7a4a21" stroke="#7a4a21" stroke-width="4"/></g>'+
+      [[-7,'#ffcc00'],[7,'#c9184a']].map(([o,c])=>'<g transform="translate('+(m(x)+o)+' '+m(y)+')"><path d="M-6 12l2-13h8l2 13z" fill="'+c+'" stroke="#17292b" stroke-width="1.5"/><circle cy="-6" r="5.5" fill="#f3c9a5" stroke="#17292b" stroke-width="1.5"/><path d="M-8-8h16l-4-6h-8z" fill="#17292b"/></g>').join('');
+  };
+  const TX={9:hk.step9,18:hk.step18,28:hk.step28,40:hk.step40};
+  const geh=k=>{
+    if(ende)return;
+    if(!frei[id(x,y)][k])return sag('Da stehen nur Reben.');
+    x+=D[k][0];y+=D[k][1];spur.push([x,y]);zu++;
+    if(TX[zu]&&!navi)sag(TX[zu]);
+    if(x===gx&&y===gy){ende=true;mal();return geloest((navi?hk.successWithNavi:hk.successWithoutNavi).replace('{steps}',String(zu)))}
+    mal();
+  };
+  B.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r)geh(+b.dataset.r);else if('n' in b.dataset&&!ende){navi=true;b.hidden=true;sag('Bitte wenden. Die Route wird neu berechnet.');mal()}};
+  let p0=null;
+  svg.onpointerdown=e=>{p0=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!p0)return;const a=e.clientX-p0[0],b=e.clientY-p0[1];if(Math.max(Math.abs(a),Math.abs(b))<26)return;geh(Math.abs(a)>Math.abs(b)?(a>0?3:1):(b>0?2:0));p0=[e.clientX,e.clientY]};
+  svg.onpointerup=svg.onpointercancel=()=>{p0=null};
+  const t=tasten(e=>{const k={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[e.key];if(k!==undefined){e.preventDefault();geh(k)}});
+  auf=()=>{t();B.onclick=null};
+  mal();
+}
+
+function kassette(){
+  const VOLL=1800;let w=0,zug=null,aus=false;
+  B.innerHTML='<div class="band"><svg viewBox="0 0 520 330" role="img" aria-label="Kassette mit zwei Spulen"></svg><div class="bar"><span></span></div><button type="button" data-t>Ein Stück weiterdrehen</button></div>';
+  const svg=B.querySelector('svg'),bar=B.querySelector('.bar span');
+  const sp=(x,r)=>'<circle cx="'+x+'" cy="172" r="'+r+'" fill="#4a2a1b"/><g transform="rotate('+w+' '+x+' 172)"><circle cx="'+x+'" cy="172" r="25" fill="#f7fbfa"/>'+[0,60,120,180,240,300].map(a=>'<rect x="'+(x-3)+'" y="149" width="6" height="10" fill="#17292b" transform="rotate('+a+' '+x+' 172)"/>').join('')+'</g>';
+  const mal=()=>{
+    const p=Math.min(w/VOLL,1);
+    bar.style.transform='scaleX('+p+')';
+    svg.innerHTML='<rect x="10" y="10" width="500" height="310" rx="18" fill="#17292b"/><path d="M10 28q0-18 18-18h464q18 0 18 18v8H10z" fill="#34494b"/><rect x="42" y="36" width="436" height="204" rx="8" fill="#f7fbfa"/><rect x="42" y="98" width="436" height="28" fill="#c9184a"/><rect x="42" y="214" width="436" height="26" fill="#ffcc00"/><text x="60" y="76" font-family="Literata,serif" font-size="26" fill="#17292b">'+esc(DATA.cassette.labelText)+'</text><rect x="92" y="122" width="336" height="100" rx="50" fill="#22383a"/><clipPath id="f"><rect x="92" y="122" width="336" height="100" rx="50"/></clipPath><g clip-path="url(#f)">'+sp(160,30+34*p)+sp(360,64-34*p)+'</g><path d="M120 320l22-54h236l22 54z" fill="#34494b"/><circle cx="190" cy="296" r="8" fill="#0c1a1b"/><circle cx="330" cy="296" r="8" fill="#0c1a1b"/>'+(aus?'':'<g transform="rotate('+(w%360)+' 160 172)"><path d="M156 172l-3-14h14l-3 14z" fill="#f3c9a5"/><rect x="153" y="118" width="14" height="42" fill="#ec9b1f"/><rect x="153" y="106" width="14" height="12" fill="#e5446d"/></g>');
+  };
+  const dreh=d=>{if(aus)return;w+=d;if(w>=VOLL){aus=true;mal();B.querySelector('[data-t]').disabled=true;B.querySelector('[data-t]').textContent='Zurückgespult';return geloest(DATA.chapters[4].successMessage)}sag(Math.round(w/VOLL*100)+' Prozent zurückgespult');mal()};
+  const win=e=>{const b=svg.getBoundingClientRect();return Math.atan2((e.clientY-b.top)/b.height*330-172,(e.clientX-b.left)/b.width*520-160)*180/Math.PI};
+  svg.onpointerdown=e=>{zug=win(e);svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(zug===null)return;const a=win(e);let d=a-zug;if(d>180)d-=360;if(d<-180)d+=360;zug=a;dreh(Math.abs(d))};
+  svg.onpointerup=svg.onpointercancel=()=>{zug=null};
+  B.onclick=e=>{if(e.target.closest('[data-t]'))dreh(180)};
+  auf=()=>{B.onclick=null};
+  mal();
+}
+})();
+</script>
+</body>
+</html>
